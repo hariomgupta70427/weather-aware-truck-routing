@@ -149,7 +149,38 @@ built app and API from one process (`manage.py runserver`, or gunicorn
 `config.wsgi` in production). For split hosting, build the frontend with
 `VITE_API_BASE_URL=https://your-backend` set.
 
-## Deploy (Render, single service)
+## Deploy
+
+### Vercel (primary — no idle sleep)
+
+`vercel.json` + `api/index.py` are included. Import the repo in Vercel
+(**Add New → Project**, framework preset **Other**, root directory `./` —
+the committed `vercel.json` supplies the rest) and deploy; no
+environment variables are required. How it fits together:
+
+- **Frontend**: `cd frontend && npm ci && npm run build`, served as
+  static files from `frontend/dist` on Vercel's CDN.
+- **Backend**: Django runs as a Python serverless function
+  (`api/index.py` exposes the WSGI app; `functions.includeFiles` bundles
+  `backend/**`). Rewrites send `/api/*` to the function and everything
+  else to the SPA, so the frontend's relative `/api` calls are
+  same-origin.
+- **Dependencies**: Vercel installs the root `requirements.txt`, which
+  mirrors `backend/requirements.txt` — keep the two in sync.
+  `.python-version` pins Python 3.12.
+- **Settings**: with the `VERCEL` env var present, Django defaults
+  `DEBUG` off, trusts `.vercel.app` hosts/CSRF origins, and points the
+  (unused) sqlite file at `/tmp`. Optionally set `DJANGO_SECRET_KEY` in
+  the dashboard; nothing in the API uses sessions or signing, so it is
+  not required.
+- **Limits**: function `maxDuration` is set to 60s (the Hobby-plan
+  ceiling) because the routes endpoint can take ~15–20s when the
+  weather fallback path is exercised; a warm search is ~2–6s. Unlike a
+  sleeping free-tier dyno, there is no 30–60s wake-up — a cold function
+  instance adds well under a second. The in-process cache is per
+  instance, so a cold instance re-fetches upstream data once.
+
+### Render (fallback, single service)
 
 A `render.yaml` Blueprint and `build.sh` are included. On Render:
 **New → Blueprint**, point it at this repo, and deploy. The build installs
@@ -162,7 +193,7 @@ Node 20 pinned. `ALLOWED_HOSTS` picks up Render's
 WhiteNoise, and `/api/health` is the health check. Free-tier note: the
 service sleeps when idle, so the first request after a nap takes ~30–60s;
 warm it with one search before demoing. No database or API keys are
-needed.
+needed on either platform.
 
 ## Tests
 
@@ -216,4 +247,7 @@ frontend/
     App.jsx               layout, search state, heatmap controls
     components/           PlaceInput, RouteCard, MapView, CheckpointTable
     lib/                  API client, formatting, risk/route colours
+api/index.py              Vercel serverless entrypoint (Django WSGI app)
+vercel.json               Vercel build/rewrites/function config
+render.yaml, build.sh     Render fallback deploy
 ```

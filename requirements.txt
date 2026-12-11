@@ -1,0 +1,9 @@
+# Vercel's Python runtime installs dependencies from requirements.txt at
+# the repo root. This mirrors backend/requirements.txt (used by Render
+# and local dev) — keep the two files in sync when dependencies change.
+Django>=5.0,<6.0
+djangorestframework>=3.15,<4.0
+django-cors-headers>=4.3,<5.0
+requests>=2.32,<3.0
+gunicorn>=22.0,<24.0
+whitenoise>=6.6,<7.0

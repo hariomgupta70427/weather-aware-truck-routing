@@ -13,16 +13,26 @@ FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY", "dev-only-insecure-key-change-in-production"
 )
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG", "0" if os.environ.get("VERCEL") else "1"
+) == "1"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+CSRF_TRUSTED_ORIGINS = []
 # Render injects the public hostname; trust it without manual config so
 # the *.onrender.com domain works on first deploy.
 _render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if _render_host:
     ALLOWED_HOSTS.append(_render_host)
-    CSRF_TRUSTED_ORIGINS = [f"https://{_render_host}"]
+    CSRF_TRUSTED_ORIGINS.append(f"https://{_render_host}")
+# Vercel serverless (api/index.py): production + preview deployment
+# domains, so the app works on first deploy with no dashboard env vars.
+if os.environ.get("VERCEL"):
+    ALLOWED_HOSTS.append(".vercel.app")
+    if os.environ.get("VERCEL_URL"):
+        ALLOWED_HOSTS.append(os.environ["VERCEL_URL"])
+    CSRF_TRUSTED_ORIGINS.append("https://*.vercel.app")
 if not DEBUG:
-    # Behind Render's TLS-terminating proxy.
+    # Behind the platform's TLS-terminating proxy (Render / Vercel).
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
@@ -47,13 +57,20 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # The API is stateless (upstream data + in-memory cache), so no real
 # database is needed; sqlite exists only because Django expects one.
+# Nothing reads or writes it at runtime (no sessions/admin/auth in the
+# request path), and no migrations are needed to serve the API. On
+# Vercel the filesystem is read-only apart from /tmp, so point there.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": "/tmp/db.sqlite3" if os.environ.get("VERCEL") else BASE_DIR / "db.sqlite3",
     }
 }
 
+# In-process cache: on Vercel this is per function instance, so a cold
+# instance re-fetches upstream weather/routes once. Acceptable here —
+# upstream calls are free and the repeat-search cache is a latency
+# optimisation, not correctness. Redis would be the multi-instance move.
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
