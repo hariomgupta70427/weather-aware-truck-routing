@@ -1,0 +1,16 @@
+# Python / Django
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+.env
+
+# Node / Vite
+node_modules/
+dist/
+.env.local
+
+# Misc
+.DS_Store
+*.log

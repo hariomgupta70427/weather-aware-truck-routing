@@ -1,0 +1,1152 @@
+/* Weather-Aware Truck Routing — restrained logistics-dashboard styling.
+   Palette: warm paper, ink, one burnt-orange accent. Route/risk colours
+   carry meaning, so chrome stays quiet. */
+
+:root {
+  --paper: #f4f0e6;
+  --panel: #fffdf7;
+  --ink: #1c2620;
+  --ink-soft: #4c5a52;
+  --line: #ddd5c2;
+  --accent: #c8501b;
+  --accent-dark: #a53f13;
+  --teal: #0e7c6b;
+  --danger: #b3261e;
+  --shadow: 0 10px 28px rgba(28, 38, 32, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------- header ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: #f4f0e6;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  color: #e8763a;
+  flex: none;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.topbar p {
+  margin: 1px 0 0;
+  font-size: 13px;
+  color: #c9d2c9;
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  width: 396px;
+  flex: none;
+  overflow-y: auto;
+  padding: 16px 18px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+.map-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  background: #e8e4d8;
+  font-family: inherit;
+}
+
+/* ---------- form ---------- */
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label,
+.field-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="datetime-local"] {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.field input:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 12px;
+}
+
+.field-hint {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.place-input {
+  position: relative;
+}
+
+.place-spinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 2px solid var(--line);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.suggestions {
+  position: absolute;
+  z-index: 1200;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.suggestions button {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: var(--paper);
+}
+
+.suggestions strong {
+  display: block;
+  font-size: 14px;
+}
+
+.suggestions span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swap-button {
+  margin: -4px 0 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.swap-button:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 9px 0;
+  border: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--line);
+}
+
+.segmented button.active {
+  background: var(--ink);
+  color: #f4f0e6;
+  font-weight: 600;
+}
+
+.search-button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.search-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #e5b4ae;
+  border-radius: 8px;
+  background: #fbf0ee;
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- results ---------- */
+
+.results {
+  margin-top: 18px;
+}
+
+.results h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.route-card {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.route-card:hover {
+  border-color: var(--ink-soft);
+}
+
+.route-card.selected {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal), 0 6px 18px rgba(14, 124, 107, 0.14);
+}
+
+.route-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.route-swatch {
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.route-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.route-stats {
+  display: grid;
+  grid-template-columns: 0.9fr 0.9fr 1.25fr;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.route-stats > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-stats strong {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.route-stats small {
+  font-size: 10.5px;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.risk-bar {
+  display: flex;
+  height: 9px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--paper);
+  margin-bottom: 9px;
+}
+
+.risk-bar > span {
+  display: block;
+  height: 100%;
+}
+
+.route-risk-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.risk-flag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.risk-flag.danger {
+  background: #f6dcd9;
+  color: #6e130d;
+}
+
+.risk-flag.severe {
+  background: #fbe3e0;
+  color: #a52a20;
+}
+
+.risk-flag.high {
+  background: #fdeeda;
+  color: #9a5510;
+}
+
+.risk-flag.clear {
+  background: #e2f2e7;
+  color: #1e6b41;
+}
+
+.avg-risk {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.reasons {
+  display: block;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.reasons > span {
+  display: block;
+  padding-left: 16px;
+  position: relative;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.reasons > span::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.panel-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- map overlays ---------- */
+
+.legend {
+  position: absolute;
+  z-index: 800;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.94);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(28, 38, 32, 0.25);
+}
+
+.heatmap-controls {
+  position: absolute;
+  z-index: 800;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 28px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(28, 38, 32, 0.94);
+  color: #f4f0e6;
+  box-shadow: var(--shadow);
+  font-size: 13.5px;
+}
+
+.heat-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.heat-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #e8763a;
+}
+
+.heatmap-controls input[type="range"] {
+  width: 220px;
+  accent-color: #e8763a;
+}
+
+.play-button {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid rgba(244, 240, 230, 0.4);
+  border-radius: 50%;
+  background: none;
+  color: #f4f0e6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.play-button:hover {
+  border-color: #e8763a;
+  color: #e8763a;
+}
+
+.heat-time {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.heat-status {
+  white-space: nowrap;
+}
+
+.error-text {
+  color: #f0a49c;
+}
+
+.map-loading {
+  position: absolute;
+  z-index: 900;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(28, 38, 32, 0.92);
+  color: #f4f0e6;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+/* ---------- Leaflet bits ---------- */
+
+.endpoint-marker {
+  background: none;
+  border: 0;
+}
+
+.endpoint-marker span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid #fffdf7;
+  box-shadow: 0 2px 8px rgba(28, 38, 32, 0.4);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.endpoint-marker.origin span {
+  background: var(--teal);
+}
+
+.endpoint-marker.destination span {
+  background: var(--accent);
+}
+
+.cp-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 13px;
+  min-width: 150px;
+}
+
+.cp-popup strong {
+  font-size: 14.5px;
+}
+
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: 100%;
+    max-height: 47%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .map-wrap {
+    flex: 1;
+    min-height: 320px;
+  }
+
+  .heatmap-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+  }
+
+  .heatmap-controls input[type="range"] {
+    width: 160px;
+  }
+
+  .topbar p {
+    display: none;
+  }
+}
+
+/* ---------- polish: deltas, states, popup, slider ---------- */
+
+.route-delta {
+  display: block;
+  margin: -3px 0 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.route-card:focus-visible,
+.segmented button:focus-visible,
+.swap-button:focus-visible,
+.search-button:focus-visible,
+.play-button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.skeleton span {
+  height: 108px;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #efe9da 40%, #f8f4ea 50%, #efe9da 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.empty-state {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.legend-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+
+.map-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.map-loading-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e8763a;
+  animation: pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.heatmap-controls input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(244, 240, 230, 0.35);
+  cursor: pointer;
+}
+
+.heatmap-controls input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2.5px solid #f4f0e6;
+  background: #e8763a;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+.heatmap-controls input[type="range"]::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid #f4f0e6;
+  background: #e8763a;
+}
+
+.cp-popup {
+  min-width: 190px;
+}
+
+.cp-risk {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.cp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2.5px 0;
+  border-top: 1px solid #eee7d6;
+}
+
+.cp-row > span {
+  color: var(--ink-soft);
+}
+
+.cp-row strong {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-bar a {
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .topbar h1 {
+    font-size: 16px;
+  }
+
+  .legend {
+    top: 10px;
+    right: 10px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+
+  .route-stats {
+    grid-template-columns: 0.85fr 0.85fr 1.3fr;
+    gap: 8px;
+  }
+
+  .heat-time {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .heatmap-controls {
+    bottom: 30px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    gap: 9px;
+  }
+}
+
+/* ---------- checkpoint table, presets, heat modes ---------- */
+
+.route-via {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.load-presets {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.load-presets .chip {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.load-presets .chip:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.load-presets .chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #f4f0e6;
+}
+
+.active-rule {
+  padding: 8px 11px;
+  border-left: 3px solid var(--accent);
+  background: #faf3e7;
+  border-radius: 0 8px 8px 0;
+}
+
+.view-toggle {
+  position: absolute;
+  z-index: 850;
+  top: 14px;
+  left: 54px;
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.96);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.view-toggle button {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.view-toggle button.active {
+  background: var(--ink);
+  color: #f4f0e6;
+}
+
+.checkpoint-view {
+  position: absolute;
+  z-index: 820;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 22px 18px;
+  background: var(--paper);
+}
+
+.checkpoint-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.checkpoint-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.checkpoint-tabs button {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.checkpoint-tabs button.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.csv-button {
+  margin-left: auto;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.csv-button:hover {
+  background: var(--accent-dark);
+}
+
+.checkpoint-sub {
+  margin: 10px 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.checkpoint-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.checkpoint-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.checkpoint-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #f4f0e6;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.checkpoint-table td {
+  padding: 8px 14px;
+  border-top: 1px solid #eee7d6;
+  vertical-align: middle;
+}
+
+.checkpoint-table tbody tr:hover {
+  background: #faf6ec;
+}
+
+.checkpoint-table tr.flagged {
+  background: #fdf3ec;
+}
+
+.checkpoint-table td.num,
+.checkpoint-table td.eta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.checkpoint-table td.why {
+  color: var(--ink-soft);
+  min-width: 180px;
+}
+
+.risk-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.heat-modes {
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(244, 240, 230, 0.14);
+}
+
+.heat-modes button {
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c9d2c9;
+  cursor: pointer;
+}
+
+.heat-modes button.active {
+  background: #e8763a;
+  color: #fff;
+}
+
+.cp-reason {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed #e3dac6;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.view-toggle button:focus-visible,
+.checkpoint-tabs button:focus-visible,
+.csv-button:focus-visible,
+.load-presets .chip:focus-visible,
+.heat-modes button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .checkpoint-view {
+    padding: 58px 12px 12px;
+  }
+
+  .checkpoint-table td,
+  .checkpoint-table thead th {
+    padding: 7px 9px;
+  }
+
+  .view-toggle {
+    left: 50px;
+    top: 10px;
+  }
+}
+
+/* Panel columns must be allowed to shrink below content min-width,
+   otherwise the datetime input + preset chips widen the whole panel. */
+.field-row {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.field {
+  min-width: 0;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="datetime-local"] {
+  min-width: 0;
+}
+
+/* Table overlay sits above Leaflet controls (z-index 1000);
+   the view toggle stays above the table. */
+.checkpoint-view {
+  z-index: 1100;
+}
+
+.view-toggle {
+  z-index: 1200;
+}

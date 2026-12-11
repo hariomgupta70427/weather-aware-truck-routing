@@ -1,0 +1,21 @@
+# Render Blueprint: single web service. Django (gunicorn) serves the API
+# and the built React frontend, so there is exactly one deployable.
+services:
+  - type: web
+    name: weather-truck-routing
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: cd backend && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # ALLOWED_HOSTS is handled in settings.py via
+      # RENDER_EXTERNAL_HOSTNAME, which Render sets automatically.
